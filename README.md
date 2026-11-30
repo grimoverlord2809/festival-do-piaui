@@ -577,10 +577,12 @@ Semântico, CSS3, Flexbox e Boas Práticas de Código"*.
 ## 14. Requisitos do trabalho atendidos
 
 - [x] HTML5 semântico (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
+- [x] `<h1>` único na hero section, com chamada e botões de ação
 - [x] Atributos de acessibilidade (`alt`, `aria-*`, `role`, `lang`, foco visível)
-- [x] Formulário HTML5 com validações nativas (`required`, `type="email"`, `type="tel"`)
-- [x] Variáveis CSS em `:root`
+- [x] Formulário HTML5 com validações nativas (`required`, `type="email"`, `type="tel"`, `select`)
+- [x] Variáveis CSS em `:root` com a paleta pedida no enunciado
 - [x] Layout com **CSS Grid** e **Flexbox** (sem tabelas nem `float`)
+- [x] Vitrine de pratos em Flexbox (`flex-wrap`, `gap:24px`, `flex:1 1 250px`)
 - [x] Media queries (`980px` e `640px`)
 - [x] Estados `:hover` e `:focus-visible`
 - [x] Animações CSS com `@keyframes`
