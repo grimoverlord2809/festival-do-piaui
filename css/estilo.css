@@ -88,18 +88,14 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 
 /* ============ HERO ============ */
 .hero{
-  padding:0;
+  position:relative;
+  padding:0 0 clamp(40px,5vw,72px);
   background:
-    radial-gradient(circle at 85% 10%,rgba(240,162,2,.35),transparent 45%),
-    linear-gradient(180deg,var(--creme),var(--papel));
+    linear-gradient(100deg,rgba(255,246,230,.95) 0%,rgba(255,246,230,.90) 40%,rgba(255,246,230,.55) 62%,rgba(251,233,204,.14) 82%),
+    url("../asset/img/hero-festival.png") center/cover no-repeat;
   border-bottom:var(--borda);overflow:hidden;
 }
-.hero-conteudo{padding-top:clamp(54px,7vw,96px)}
-.hero-banner{display:block;width:100%;max-width:none;margin:clamp(38px,5vw,64px) 0 0}
-.hero-imagem{
-  display:block;width:100%;max-width:none;height:min(56.3vw,560px);
-  object-fit:cover;object-position:center;border:0;border-radius:0;
-}
+.hero-conteudo{position:relative;z-index:1;padding-top:clamp(54px,7vw,96px)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,70px);align-items:center}
 .selo{
   display:inline-flex;align-items:center;gap:10px;background:var(--verde);color:var(--creme);
@@ -201,10 +197,11 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 /* vitrine de pratos — Flexbox: display:flex, flex-wrap:wrap, gap:24px e flex:1 1 250px */
 .grade{display:flex;flex-wrap:wrap;gap:24px}
 .grade .card{flex:1 1 250px}
-/* Em telas largas a base de 250px encaixaria 4 cards por linha e deixaria a
-   última linha com 2 cartões esticados; o cálculo mantém 3 colunas iguais. */
+/* Em telas largas a base de 250px encaixaria 4 cards por linha; o cálculo
+   mantém 3 colunas iguais. O max-width evita que a última linha (1 card)
+   se estique ocupando toda a largura da galeria. */
 @media(min-width:981px){
-  .grade .card{flex:1 1 calc((100% - 48px) / 3)}
+  .grade .card{flex:1 1 calc((100% - 48px) / 3);max-width:calc((100% - 48px) / 3)}
 }
 .card{
   background:var(--creme);border:var(--borda);box-shadow:var(--sombra);padding:30px 28px 28px;
@@ -511,7 +508,7 @@ body.modal-aberta{overflow:hidden}
   .inscricao{grid-template-columns:1fr 1fr}
   .inscricao .btn{grid-column:span 2;justify-content:center}
   .hero-arte{max-width:520px;margin:26px auto 0}
-  .grade .card{flex:1 1 calc(50% - 12px)}
+  .grade .card{flex:1 1 calc(50% - 12px);max-width:calc(50% - 12px)}
   .numeros{grid-template-columns:repeat(2,1fr)}
   .num:nth-child(2){border-right:0}
   .num:nth-child(1),.num:nth-child(2){border-bottom:var(--borda)}
@@ -523,7 +520,13 @@ body.modal-aberta{overflow:hidden}
   .logo .marca{width:40px;height:40px}
   .logo small{font-size:.48rem;letter-spacing:.18em}
   .bloco-verde{width:64px;height:64px;right:8px;bottom:-18px}
-  .hero{padding:0}
+  .hero{
+    padding:0 0 34px;
+    background:
+      linear-gradient(180deg,rgba(255,246,230,.95) 0%,rgba(255,246,230,.86) 52%,rgba(255,246,230,.30) 76%,rgba(251,233,204,.55) 100%),
+      url("../asset/img/hero-festival.png") 62% center/cover no-repeat;
+  }
+  .hero-conteudo{padding-top:clamp(38px,10vw,58px)}
   .hero .acoes{
     flex-direction:column;align-items:stretch;max-width:270px;gap:14px;
   }
@@ -541,7 +544,7 @@ body.modal-aberta{overflow:hidden}
     left:10px;right:10px;bottom:10px;padding:6px 4px;
     font-size:clamp(.42rem,1.8vw,.56rem);letter-spacing:.12em;white-space:nowrap;
   }
-  .grade .card{flex:1 1 100%}
+  .grade .card{flex:1 1 100%;max-width:100%}
   .programacao-grid{grid-template-columns:1fr}
   .inscricao{grid-template-columns:1fr}
   .inscricao .btn{grid-column:auto;width:100%;justify-content:center}
