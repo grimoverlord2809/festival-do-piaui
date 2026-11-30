@@ -1,13 +1,13 @@
 /* ============ TOKENS ============ */
 :root{
-  --creme:#FFF6E6;
+  --creme:#FAF6F0;
   --papel:#FBE9CC;
   --tinta:#241109;
   --tinta-70:rgba(36,17,9,.72);
-  --terra:#E1490F;
+  --terra:#D95D39;
   --terra-esc:#B23508;
-  --sol:#F7B32B;
-  --verde:#1B7A4B;
+  --sol:#F0A202;
+  --verde:#2E5A36;
   --azul:#1B6FA8;
   --rosa:#D6255E;
   --borda:3px solid var(--tinta);
@@ -90,11 +90,12 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 .hero{
   padding:0;
   background:
-    radial-gradient(circle at 85% 10%,rgba(247,179,43,.35),transparent 45%),
+    radial-gradient(circle at 85% 10%,rgba(240,162,2,.35),transparent 45%),
     linear-gradient(180deg,var(--creme),var(--papel));
   border-bottom:var(--borda);overflow:hidden;
 }
-.hero-banner{display:block;width:100%;max-width:none;margin:0}
+.hero-conteudo{padding-top:clamp(54px,7vw,96px)}
+.hero-banner{display:block;width:100%;max-width:none;margin:clamp(38px,5vw,64px) 0 0}
 .hero-imagem{
   display:block;width:100%;max-width:none;height:min(56.3vw,560px);
   object-fit:cover;object-position:center;border:0;border-radius:0;
@@ -108,7 +109,7 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 .selo .ponto{width:9px;height:9px;border-radius:50%;background:var(--sol);animation:pisca 1.6s infinite}
 @keyframes pisca{50%{opacity:.25}}
 .hero h1{
-  font-size:clamp(3.4rem,8.4vw,7rem);margin:26px 0 0;
+  font-size:clamp(2.4rem,5.4vw,4.6rem);max-width:17ch;line-height:1;margin:26px 0 0;
 }
 .hero h1 .linha2{color:var(--terra);-webkit-text-stroke:2px var(--tinta)}
 .hero h1 .linha3{
@@ -197,7 +198,14 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 
 /* ============ PRATOS ============ */
 .pratos{background:var(--papel);border-block:var(--borda)}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+/* vitrine de pratos — Flexbox: display:flex, flex-wrap:wrap, gap:24px e flex:1 1 250px */
+.grade{display:flex;flex-wrap:wrap;gap:24px}
+.grade .card{flex:1 1 250px}
+/* Em telas largas a base de 250px encaixaria 4 cards por linha e deixaria a
+   última linha com 2 cartões esticados; o cálculo mantém 3 colunas iguais. */
+@media(min-width:981px){
+  .grade .card{flex:1 1 calc((100% - 48px) / 3)}
+}
 .card{
   background:var(--creme);border:var(--borda);box-shadow:var(--sombra);padding:30px 28px 28px;
   position:relative;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;overflow:hidden;
@@ -362,17 +370,19 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
 .cta .btn{background:var(--creme);color:var(--tinta)}
 .cta .btn.sec{background:var(--tinta);color:var(--sol)}
 .inscricao{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;
   max-width:1080px;margin:32px auto 0;position:relative;text-align:left;
 }
 .inscricao label{
   display:grid;gap:6px;color:var(--creme);font-size:.68rem;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;
 }
-.inscricao input{
+.inscricao input,
+.inscricao select{
   min-width:0;background:var(--creme);color:var(--tinta);border:var(--borda);
   padding:14px 16px;font:inherit;font-size:.88rem;
 }
+.inscricao select{cursor:pointer}
 .inscricao input::placeholder{color:var(--tinta-70)}
 .inscricao .btn{height:100%;white-space:nowrap;box-shadow:4px 4px 0 var(--tinta)}
 .cta .inscricao .btn.verde{background:var(--verde);color:var(--creme)}
@@ -501,7 +511,7 @@ body.modal-aberta{overflow:hidden}
   .inscricao{grid-template-columns:1fr 1fr}
   .inscricao .btn{grid-column:span 2;justify-content:center}
   .hero-arte{max-width:520px;margin:26px auto 0}
-  .grade{grid-template-columns:repeat(2,1fr)}
+  .grade .card{flex:1 1 calc(50% - 12px)}
   .numeros{grid-template-columns:repeat(2,1fr)}
   .num:nth-child(2){border-right:0}
   .num:nth-child(1),.num:nth-child(2){border-bottom:var(--borda)}
@@ -531,7 +541,7 @@ body.modal-aberta{overflow:hidden}
     left:10px;right:10px;bottom:10px;padding:6px 4px;
     font-size:clamp(.42rem,1.8vw,.56rem);letter-spacing:.12em;white-space:nowrap;
   }
-  .grade{grid-template-columns:1fr}
+  .grade .card{flex:1 1 100%}
   .programacao-grid{grid-template-columns:1fr}
   .inscricao{grid-template-columns:1fr}
   .inscricao .btn{grid-column:auto;width:100%;justify-content:center}

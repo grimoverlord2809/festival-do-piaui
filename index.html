@@ -7,7 +7,7 @@
 <meta name="description" content="Hotsite do Festival Gastronômico Piauiense: pratos tradicionais, programação cultural e sabores que celebram a identidade do Piauí.">
 <meta property="og:title" content="Festival Gastronômico Piauiense">
 <meta property="og:description" content="Sabores, cultura e tradição do Piauí em um só festival.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23E1490F'/%3E%3Cg stroke='%23E1490F' stroke-width='8' stroke-linecap='round'%3E%3Cline x1='50' y1='4' x2='50' y2='20'/%3E%3Cline x1='50' y1='80' x2='50' y2='96'/%3E%3Cline x1='4' y1='50' x2='20' y2='50'/%3E%3Cline x1='80' y1='50' x2='96' y2='50'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23D95D39'/%3E%3Cg stroke='%23D95D39' stroke-width='8' stroke-linecap='round'%3E%3Cline x1='50' y1='4' x2='50' y2='20'/%3E%3Cline x1='50' y1='80' x2='50' y2='96'/%3E%3Cline x1='4' y1='50' x2='20' y2='50'/%3E%3Cline x1='80' y1='50' x2='96' y2='50'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +48,18 @@
 <main id="conteudo">
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <!-- Chamada principal (hero section) com h1, texto de destaque e botões de ação -->
+  <div class="container hero-conteudo">
+    <span class="selo"><i class="ponto"></i>Entrada gratuita · Teresina — PI</span>
+    <h1 class="revelar">A essência da gastronomia piauiense <span class="linha3">em um só lugar</span></h1>
+    <p class="lead revelar">Da Maria Isabel ao frescor da cajuína artesanal: três dias de sabores
+    regionais, música piauiense e oficinas culinárias no coração de Teresina.</p>
+    <div class="acoes revelar">
+      <a href="#visite" class="btn verde">Quero participar</a>
+      <a href="#pratos" class="btn fantasma">Conhecer o cardápio</a>
+    </div>
+  </div>
+
   <div class="container hero-banner">
     <img class="hero-imagem" src="asset/img/hero-festival.png" alt="Banner do Festival Gastronômico Piauiense com sabores regionais, a Ponte Estaiada de Teresina e o texto Sabores do Piauí no Festival">
   </div>
@@ -444,6 +456,15 @@
       </label>
       <label>Telefone
         <input type="tel" name="telefone" placeholder="seu telefone" autocomplete="tel" required>
+      </label>
+      <label>Dia de preferência
+        <select name="dia" required>
+          <option value="">Selecione um dia...</option>
+          <option value="sexta">Sexta-feira</option>
+          <option value="sabado">Sábado</option>
+          <option value="domingo">Domingo</option>
+          <option value="todos">Todos os dias</option>
+        </select>
       </label>
       <button class="btn verde" type="submit">Receber a programação</button>
       <p class="form-status" id="inscricao-status" role="status" aria-live="polite"></p>
