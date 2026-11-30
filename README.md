@@ -22,8 +22,9 @@ Desenvolvido com **HTML5 semântico + CSS3 + JavaScript (vanilla)** e um servido
 10. [Acessibilidade e SEO](#10-acessibilidade-e-seo)
 11. [Testes executados](#11-testes-executados)
 12. [Problemas conhecidos e pontos de atenção](#12-problemas-conhecidos-e-pontos-de-atenção)
-13. [Requisitos do trabalho atendidos](#13-requisitos-do-trabalho-atendidos)
-14. [Navegadores suportados](#14-navegadores-suportados)
+13. [Conformidade com o enunciado da atividade](#13-conformidade-com-o-enunciado-da-atividade)
+14. [Requisitos do trabalho atendidos](#14-requisitos-do-trabalho-atendidos)
+15. [Navegadores suportados](#15-navegadores-suportados)
 
 ---
 
@@ -531,7 +532,49 @@ Erros e pendências encontrados na verificação — **nenhum impede o funcionam
 
 ---
 
-## 13. Requisitos do trabalho atendidos
+## 13. Conformidade com o enunciado da atividade
+
+Comparação com o briefing *"1º Festival Sabores do Piauí — Aplicação integrada de HTML5
+Semântico, CSS3, Flexbox e Boas Práticas de Código"*.
+
+### Requisitos técnicos obrigatórios
+
+| Requisito | Status | Onde está |
+|---|---|---|
+| Tags semânticas `header` `nav` `main` `section` `article` `footer` | ✅ | `index.html` (+ `aside`) |
+| Variáveis no `:root` | ✅ | 17 tokens em `css/estilo.css` |
+| Reset `box-sizing: border-box` | ✅ | `*{margin:0;padding:0;box-sizing:border-box}` |
+| Tipografia, paleta temática e estilização de formulários | ✅ | Google Fonts (Anton/Fraunces/Inter), tokens de cor, `.inscricao` |
+| **Flexbox no cabeçalho** (`display:flex` + `justify-content:space-between`) | ✅ | `.nav` |
+| **Flexbox na galeria de pratos** (`flex-wrap:wrap`, `gap:24px`, `flex:1 1 250px`) | ✅ | `.grade` e `.grade .card` |
+| **Flexbox na seção “sobre”** | ✅ parcial | `.sobre-texto`/`.sobre-txt` flui em coluna; o par de colunas usa CSS Grid (técnica equivalente e mais simples de manter) |
+| **Flexbox no rodapé** | ✅ parcial | `.base` (linha inferior) usa `flex + space-between`; as colunas do rodapé usam Grid |
+| Código limpo, indentado, comentado e com classes semânticas | ✅ | Comentários de bloco (`<!-- ============ HERO ============ -->`, `/* ============ MODAL ============ */`) e nomes em português |
+
+### Passo a passo
+
+| Passo | Status | Observação |
+|---|---|---|
+| Estrutura de pastas (`index.html`, `css/`, `img/`) | ✅ | `css/estilo.css`, `asset/img/` (nomes em português) + `js/`, `data/` |
+| `<head>` com UTF-8, viewport e Google Fonts | ✅ | Anton, Fraunces e Inter |
+| `<header>` com logotipo e `<nav>` com âncoras | ✅ | `#sobre`, `#pratos`, `#receita`, `#rota`, `#programacao`, `#visite` |
+| Hero section com chamada e botões de ação | ✅ | `<h1>`, `.lead`, selo de destaque e 2 botões (`Quero participar` / `Conhecer o cardápio`) |
+| Vitrine com ≥ 4 `<article>` dos clássicos piauienses | ✅ | **10 cards**: Maria Isabel, Paçoca de carne de sol, Capote, Panelada, Cajuína e Doce de buriti (+ Pirão, Tapioca, Mungunzá e Tapioca) |
+| Reset + variáveis com as cores pedidas | ✅ | `#D95D39` (`--terra`), `#F0A202` (`--sol`), `#2E5A36` (`--verde`), `#FAF6F0` (`--creme`) |
+| `space-between` no cabeçalho, `gap`/`flex` nos cards, `hover` e transições | ✅ | `.nav`, `.grade`, `.btn:hover`, `.card:hover` |
+
+### Desafios extras
+
+| Desafio | Status | Observação |
+|---|---|---|
+| 1. `scroll-behavior:smooth` + header `position:sticky; top:0` | ✅ | Linhas `html{scroll-behavior:smooth}` e `header{position:sticky;top:0}` |
+| 2. Selos com `position:relative` + `position:absolute` | ✅ parcial | `.card{position:relative}` + `.card .preco{position:absolute;top:22px;right:-6px}` nos 10 cards. Os textos são os preços e as `.tag` (não “Mais Pedido”/“Patrimônio Cultural”) |
+| 3. Responsividade mobile com `@media` | ✅ | Breakpoints em **980px** e **640px** (comportamento igual ao pedido em 768px: cabeçalho/rodapé em coluna e títulos menores) |
+| 4. Programação cultural com CSS Grid responsivo | ✅ | `.programacao-grid`: 3 → 2 → 1 colunas |
+
+---
+
+## 14. Requisitos do trabalho atendidos
 
 - [x] HTML5 semântico (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
 - [x] Atributos de acessibilidade (`alt`, `aria-*`, `role`, `lang`, foco visível)
@@ -548,7 +591,7 @@ Erros e pendências encontrados na verificação — **nenhum impede o funcionam
 
 ---
 
-## 14. Navegadores suportados
+## 15. Navegadores suportados
 
 | Navegador | Versão mínima |
 |---|---|
