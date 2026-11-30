@@ -76,6 +76,8 @@ function readRequestBody(request) {
   });
 }
 
+const DIAS_PREFERIDOS = new Set(['sexta', 'sabado', 'domingo', 'todos']);
+
 function validateParticipation(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     throw new HttpError(400, 'Os dados da participação são inválidos.');
@@ -84,6 +86,7 @@ function validateParticipation(payload) {
   const nome = typeof payload.nome === 'string' ? payload.nome.trim() : '';
   const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
   const telefone = typeof payload.telefone === 'string' ? payload.telefone.trim() : '';
+  const dia = typeof payload.dia === 'string' ? payload.dia.trim().toLowerCase() : '';
 
   if (nome.length < 2 || nome.length > 120) {
     throw new HttpError(400, 'Informe um nome válido.');
@@ -94,8 +97,11 @@ function validateParticipation(payload) {
   if (telefone.length < 8 || telefone.length > 30 || !/\d/.test(telefone)) {
     throw new HttpError(400, 'Informe um telefone válido.');
   }
+  if (!DIAS_PREFERIDOS.has(dia)) {
+    throw new HttpError(400, 'Informe o dia de preferência.');
+  }
 
-  return {nome, email, telefone};
+  return {nome, email, telefone, dia};
 }
 
 async function appendParticipation(participation) {
