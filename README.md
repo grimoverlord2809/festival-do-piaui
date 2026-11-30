@@ -82,7 +82,7 @@ curl http://127.0.0.1:3000/api/health
 
 ```text
 trabalho/
-├── index.html                # Página única (573 linhas), estrutura semântica
+├── index.html                # Página única, estrutura semântica
 ├── css/
 │   └── estilo.css            # Design tokens, layout, animações e responsividade
 ├── js/
@@ -97,6 +97,9 @@ trabalho/
 ├── package.json              # Script `start` e versão mínima do Node
 └── README.md                 # Esta documentação
 ```
+
+> O enunciado pede `css/style.css` e `img/`; aqui os arquivos foram nomeados em
+> português (`css/estilo.css`, `asset/img/`), mantendo a mesma separação por responsabilidade.
 
 ### Imagens (`asset/img/`)
 
@@ -134,14 +137,14 @@ trabalho/
 
 ## 5. Documentação do HTML
 
-Arquivo único, **573 linhas**, `lang="pt-BR"`, com meta description e Open Graph.
+Arquivo único, `lang="pt-BR"`, com meta description e Open Graph.
 
 ### Mapa de seções e âncoras
 
 | Âncora | Seção | Conteúdo |
 |---|---|---|
 | `#topo` | `<header>` | Faixa de topo, logo, navegação, botão *Participar* e botão hambúrguer |
-| — | `.hero` | Banner em imagem (`hero-festival.png`) |
+| — | `.hero` | **Hero section**: selo de destaque, `<h1>`, texto de chamada, 2 botões de ação e banner (`hero-festival.png`) |
 | — | `.faixa` | Marquee com nomes de pratos (2 trilhos, `aria-hidden`) |
 | `#sobre` | `.sobre` | Cordel, texto institucional, checklist e faixa de números (01 / 4 / 12h / +60) |
 | `#pratos` | `.pratos` | Grade com **10 cards** de pratos (preço, foto, região, tags) |
@@ -171,6 +174,7 @@ Campos com validação nativa do HTML5:
 | Nome completo | `nome` | `text` | `required`, `autocomplete="name"` |
 | E-mail | `email` | `email` | `required`, `autocomplete="email"` |
 | Telefone | `telefone` | `tel` | `required`, `autocomplete="tel"` |
+| Dia de preferência | `dia` | `select` | `required` — opções `sexta`, `sabado`, `domingo`, `todos` |
 
 O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="polite"`.
 
@@ -184,14 +188,14 @@ O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--creme` | `#FFF6E6` | Fundo claro padrão |
+| `--creme` | `#FAF6F0` | Fundo creme suave (paleta do enunciado) |
 | `--papel` | `#FBE9CC` | Fundo alternado (pratos, depoimento) |
 | `--tinta` | `#241109` | Texto e bordas |
 | `--tinta-70` | `rgba(36,17,9,.72)` | Texto secundário |
-| `--terra` | `#E1490F` | Cor de destaque / CTA |
+| `--terra` | `#D95D39` | Laranja-caju: destaque / CTA (paleta do enunciado) |
 | `--terra-esc` | `#B23508` | *definida, sem uso atual* |
-| `--sol` | `#F7B32B` | Amarelo solar |
-| `--verde` | `#1B7A4B` | Seção da receita |
+| `--sol` | `#F0A202` | Amarelo-buriti (paleta do enunciado) |
+| `--verde` | `#2E5A36` | Verde-caatinga: seção da receita (paleta do enunciado) |
 | `--azul` | `#1B6FA8` | Seção da programação |
 | `--rosa` | `#D6255E` | Apoio |
 | `--borda` | `3px solid var(--tinta)` | Linguagem visual (borda grossa) |
@@ -212,17 +216,22 @@ O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="
 
 ### Layout
 
-- **CSS Grid** em: `.sobre-grid`, `.grade` (3 colunas), `.receita-grid`, `.programacao-grid`, `.numeros`, `.rodape-grid`, `.modal-prato-fatos`, `.inscricao`.
-- **Flexbox** em: `.nav`, `.menu`, `.cab`, `.checks`, `.pills`, `.redes`, `.newsletter`, `.base`, `.faixa`.
+- **Flexbox** em: `.nav` (`space-between`), `.grade` (**vitrine de pratos**: `display:flex`, `flex-wrap:wrap`, `gap:24px` e `flex:1 1 250px`), `.cab`, `.checks`, `.pills`, `.redes`, `.newsletter`, `.base`, `.faixa`, `.acoes`, `.tags`, `.ingredientes`.
+- **CSS Grid** em: `.sobre-grid`, `.receita-grid`, `.programacao-grid`, `.numeros`, `.rodape-grid`, `.modal-prato-fatos`, `.inscricao`.
 - **Sem** `table` de layout e sem `float`.
 - Textura de fundo procedural via SVG inline em `body::before` (ruído `feTurbulence`).
+
+> A vitrine usa `flex:1 1 250px` (valor do enunciado). Para manter 3 colunas iguais no
+> desktop — 4 colunas deixariam a última linha desequilibrada — o `flex-basis` é recalculado
+> em `@media(min-width:981px)` e limitado por `max-width`, de modo que a última linha nunca
+> estica um card sozinho.
 
 ### Animações (`@keyframes`)
 
 | Nome | Onde | Efeito |
 |---|---|---|
 | `mover` | `.trilho` (faixa) | Marquee infinito |
-| `pisca` | `.selo .ponto` | Pulso de opacidade — *regra órfã (ver §12)* |
+| `pisca` | `.selo .ponto` (hero) | Pulso de opacidade no ponto do selo |
 | `flutua` | `.bloco-sol` | Flutuação — *regra órfã (ver §12)* |
 
 Transições extras: `hover`/`focus` de botões e cards, `.menu` (drawer), modais (`.visivel`), sombra do header ao rolar (classe `.rolando`).
@@ -231,7 +240,8 @@ Transições extras: `hover`/`focus` de botões e cards, `.menu` (drawer), modai
 
 | Breakpoint | Mudanças |
 |---|---|
-| **≤ 980px** | Menu vira *drawer* fixo à direita, botão hambúrguer aparece, grids para 1–2 colunas, botão *Participar* escondido, footer em 2 colunas |
+| **≥ 981px** | Vitrine de pratos em 3 colunas, footer em 4 colunas, formulário em 5 colunas (4 campos + botão) |
+| **≤ 980px** | Menu vira *drawer* fixo à direita, botão hambúrguer aparece, vitrine em **2 colunas**, botão *Participar* escondido, footer em 2 colunas, formulário em 2 colunas (2×2) |
 | **≤ 640px** | Tudo em 1 coluna (cards, números, programação, formulário, footer), logo reduzido, modal do prato ocupa a largura total, timeline com pin de 50px |
 
 > Nota: `header{backdrop-filter:none}` existe porque o `backdrop-filter` criaria contexto de contenção e prenderia o `position:fixed` do menu mobile.
@@ -240,7 +250,7 @@ Transições extras: `hover`/`focus` de botões e cards, `.menu` (drawer), modai
 
 ## 7. Documentação do JavaScript
 
-`js/main.js` — **300 linhas, sem dependências**, executado no fim do `<body>`.
+`js/main.js` — **sem dependências**, executado no fim do `<body>`.
 
 ### Módulos
 
@@ -306,7 +316,7 @@ submit → botão desabilitado + "Enviando..." + status "Registrando..."
 
 ## 8. Documentação do servidor e API
 
-`server.js` — **242 linhas usando apenas módulos nativos** (`node:http`, `node:fs`, `node:fs/promises`, `node:path`, `node:crypto`). Nenhum `npm install`.
+`server.js` — usando **apenas módulos nativos** (`node:http`, `node:fs`, `node:fs/promises`, `node:path`, `node:crypto`). Nenhum `npm install`.
 
 ### Rotas estáticas
 
@@ -322,7 +332,7 @@ submit → botão desabilitado + "Enviando..." + status "Registrando..."
 | *Path traversal* | `path.resolve` + verificação de prefixo com `rootPrefix` (testado: `/../../windows/win.ini` → 404) |
 | Limite de corpo | **1 MB** (`MAX_BODY_BYTES`) → excede retorna **413** |
 | Content-Type | POST exige `application/json` exato → senão **415** |
-| Validação | `validateParticipation()` normaliza e valida os 3 campos |
+| Validação | `validateParticipation()` normaliza e valida os 4 campos |
 | Escrita atômica | grava em `*.tmp` e faz `rename` — evita JSON truncado |
 | Serialização | fila global `writeQueue` impede escritas concorrentes |
 | Respostas de erro | 5xx não vaza detalhes internos ao cliente (mensagem genérica) |
@@ -349,7 +359,8 @@ Content-Type: application/json
 {
   "nome": "Maria do Socorro",
   "email": "socorro@exemplo.com",
-  "telefone": "(86) 99999-0000"
+  "telefone": "(86) 99999-0000",
+  "dia": "sabado"
 }
 ```
 
@@ -363,6 +374,7 @@ Content-Type: application/json
     "nome": "Maria do Socorro",
     "email": "socorro@exemplo.com",
     "telefone": "(86) 99999-0000",
+    "dia": "sabado",
     "createdAt": "2026-11-30T21:44:22.285Z"
   }
 }
@@ -372,7 +384,7 @@ Content-Type: application/json
 
 | Código | Causa |
 |---|---|
-| `400` | JSON inválido, corpo não é objeto, nome < 2 ou > 120 caracteres, e-mail fora do padrão, telefone com menos de 8 caracteres ou sem dígito, caminho com percent-encoding inválido |
+| `400` | JSON inválido, corpo não é objeto, nome < 2 ou > 120 caracteres, e-mail fora do padrão, telefone com menos de 8 caracteres ou sem dígito, `dia` fora da lista permitida, caminho com percent-encoding inválido |
 | `403` | Tentativa de acesso fora da raiz do projeto |
 | `404` | Rota de API ou arquivo inexistente |
 | `405` | Método não permitido em arquivo estático |
@@ -387,6 +399,7 @@ Content-Type: application/json
 | `nome` | `string` aparada, 2–120 caracteres |
 | `email` | aparada e minúsculas, regex `^[^\s@]+@[^\s@]+\.[^\s@]+$` |
 | `telefone` | aparada, 8–30 caracteres e pelo menos um dígito |
+| `dia` | obrigatório, um de `sexta`, `sabado`, `domingo`, `todos` (constante `DIAS_PREFERIDOS`) |
 
 ### Testes manuais da API (executados)
 
@@ -394,10 +407,10 @@ Content-Type: application/json
 curl http://127.0.0.1:3000/api/health                     # 200 {"status":"ok"}
 curl -X POST http://127.0.0.1:3000/api/participacoes \
      -H "Content-Type: application/json" \
-     -d '{"nome":"Teste","email":"t@e.com","telefone":"(86) 99999-0000"}'   # 201
+     -d '{"nome":"Teste","email":"t@e.com","telefone":"(86) 99999-0000","dia":"sabado"}'   # 201
 curl -X POST http://127.0.0.1:3000/api/participacoes \
      -H "Content-Type: application/json" \
-     -d '{"nome":"x","email":"bad","telefone":""}'                          # 400
+     -d '{"nome":"x","email":"bad","telefone":"","dia":"feriado"}'                          # 400
 ```
 
 ---
@@ -413,6 +426,7 @@ curl -X POST http://127.0.0.1:3000/api/participacoes \
     "nome": "Nome completo",
     "email": "email@exemplo.com",
     "telefone": "(86) 99999-0000",
+    "dia": "sabado",
     "createdAt": "2026-11-30T21:44:22.285Z"
   }
 ]
@@ -431,6 +445,7 @@ curl -X POST http://127.0.0.1:3000/api/participacoes \
 **Presente:**
 
 - HTML5 semântico: `header`, `nav`, `main`, `section` (9), `article` (13), `aside`, `footer`.
+- **`<h1>` único** na hero section (título principal do site) e hierarquia `h2`/`h3` seguinte.
 - `lang="pt-BR"`, `<title>` e `meta description` descritivos.
 - `alt` descritivo em **todas** as 14 imagens.
 - `aria-label` (10), `aria-labelledby`/`aria-describedby` nos modais, `aria-live="polite"` no status do formulário.
@@ -464,16 +479,24 @@ Bateria de verificações rodadas antes de escrever esta documentação:
 | `@keyframes` usados sem definição | ✅ 0 |
 | Servidor no ar (`GET /`) | ✅ 200, 28 KB, `text/html; charset=utf-8` |
 | `GET /api/health` | ✅ 200 |
-| `POST /api/participacoes` válido | ✅ 201 + gravação atômica |
+| `POST /api/participacoes` válido (4 campos, com `dia`) | ✅ 201 + gravação atômica |
+| `POST` sem `dia` ou com `dia` inválido | ✅ 400 `Informe o dia de preferência.` |
 | `POST` com dados inválidos | ✅ 400 `Informe um nome válido.` |
 | Path traversal `/../../windows/win.ini` | ✅ 404 (bloqueado) |
 | Rota inexistente | ✅ 404 JSON |
 | **Chromium headless — erros de console** | ✅ **0 erros / 0 avisos** |
 | **Requisições falhas** | ✅ **0** |
+| `<h1>` presente | ✅ 1 (hero section) |
+| Hero com chamada + 2 botões de ação | ✅ 2 botões |
+| Vitrine em Flexbox (`display:flex`) | ✅ `flex: 1 1 calc(33.33% - 16px)` |
+| Cards por linha (1440 / 1000 / 768 / 640 / 390 px) | ✅ 3 / 3 / 2 / 1 / 1 colunas, todos com a mesma largura |
+| Footer e formulário no breakpoint 768px | ✅ 2 colunas (footer) e 2×2 (campos) |
+| Paleta aplicada | ✅ `--creme=#FAF6F0`, `--terra=#D95D39`, `--sol=#F0A202`, `--verde=#2E5A36` |
+| `<select>` do formulário | ✅ presente e enviado no POST |
 | Modal de prato (abrir, fontes, fechar com Esc) | ✅ funcionando |
 | Menu mobile (390×800) | ✅ drawer abre/fecha |
 | Formulário completo no navegador | ✅ `Sua participação foi salva com sucesso.` + modal |
-| Elementos `.revelar` | ✅ 51 de 51 visíveis |
+| Elementos `.revelar` | ✅ 54 de 54 visíveis |
 | Imagens quebradas (`naturalWidth === 0`) | ✅ nenhuma |
 
 > Os registros de teste foram removidos: `data/participacoes.json` volta a `[]`.
@@ -486,26 +509,25 @@ Erros e pendências encontrados na verificação — **nenhum impede o funcionam
 
 ### ⚠️ Importantes
 
-1. **A página não possui `<h1>** — a hierarquia começa no `h2` (9) e `h3` (20). Isso prejudica SEO e leitores de tela. *Correção sugerida:* adicionar um `h1` com o nome do festival (pode ser visualmente oculto) logo após o `<header>`.
+1. **Conteúdo fica invisível sem JavaScript** — `.revelar{opacity:0}` só é removido por script. Se o JS falhar ou estiver desabilitado, boa parte do site aparece em branco. Não há `<noscript>` nem regra de fallback. *Correção sugerida:* `html:not(.js) .revelar{opacity:1;transform:none}` combinado com `document.documentElement.classList.add('js')`.
 
-2. **Conteúdo fica invisível sem JavaScript** — `.revelar{opacity:0}` só é removido por script. Se o JS falhar ou estiver desabilitado, boa parte do site aparece em branco. Não há `<noscript>` nem regra de fallback. *Correção sugerida:* `html:not(.js) .revelar{opacity:1;transform:none}` combinado com `document.documentElement.classList.add('js')`.
-
-3. **Endpoint sem limite de requisições (rate limiting)** — `POST /api/participacoes` aceita requisições ilimitadas, o que permite spam e crescimento descontrolado do JSON. Aceitável para trabalho acadêmico, não para produção.
+2. **Endpoint sem limite de requisições (rate limiting)** — `POST /api/participacoes` aceita requisições ilimitadas, o que permite spam e crescimento descontrolado do JSON. Aceitável para trabalho acadêmico, não para produção.
 
 ### 🧹 Código morto no CSS
 
-4. Regras órfãs de um layout antigo do hero, sem correspondência no HTML: `.hero-grid`, `.selo`, `.xilo`, `.hero-arte`, `.bloco-sol`, `.bloco-verde`, `.hero .acoes`, `.hero .dados`, `.dado`, `.serif`, além das media queries que as referenciam (linhas 499, 503, 515, 517–533).
-5. Tokens sem uso: `--terra-esc` e `--sombra-suave`.
-6. Por consequência, os `@keyframes pisca` e `@keyframes flutua` só existem dentro dessas regras mortas — apenas `mover` (marquee) está em uso real.
+3. Regras órfãs de um layout antigo do hero, sem correspondência no HTML: `.hero-grid`, `.xilo`, `.hero-arte`, `.bloco-sol`, `.bloco-verde`, `.hero .dados`, `.dado`, `.serif`, `.hero h1 .linha2`, além das media queries que as referenciam.
+4. Tokens sem uso: `--terra-esc` e `--sombra-suave`.
+5. O `@keyframes flutua` só existe dentro dessas regras mortas — `mover` (marquee) e `pisca` (selo do hero) estão em uso real.
 
 ### 🔧 Menores
 
-7. O botão hambúrguer (`index.html` linha 42) não tem `type="button"` — inócuo hoje porque está fora de `<form>`, mas é boa prática declarar.
-8. **O servidor escuta apenas em `127.0.0.1`** — não é acessível de outros dispositivos da rede. Para demonstrar em outro aparelho, troque por `0.0.0.0` (e avalie os riscos).
-9. Abrir via `file://` ou Apache faz o `fetch` falhar — a mensagem de erro exibida é a do navegador (em inglês), não um texto tratado em português.
-10. O formulário de **newsletter** do rodapé usa `onsubmit` inline e **não persiste** nada.
-11. Não há suporte a `prefers-reduced-motion` (o marquee e as animações continuam rodando para quem pediu menos movimento).
-12. `pdf/Trabalho Final - …pdf` (enunciado) não é linkado em lugar nenhum do site.
+6. O botão hambúrguer (`index.html`) não tem `type="button"` — inócuo hoje porque está fora de `<form>`, mas é boa prática declarar.
+7. **O servidor escuta apenas em `127.0.0.1`** — não é acessível de outros dispositivos da rede. Para demonstrar em outro aparelho, troque por `0.0.0.0` (e avalie os riscos).
+8. Abrir via `file://` ou Apache faz o `fetch` falhar — a mensagem de erro exibida é a do navegador (em inglês), não um texto tratado em português.
+9. O formulário de **newsletter** do rodapé usa `onsubmit` inline e **não persiste** nada.
+10. Não há suporte a `prefers-reduced-motion` (o marquee e as animações continuam rodando para quem pediu menos movimento).
+11. `pdf/Trabalho Final - …pdf` (enunciado) não é linkado em lugar nenhum do site.
+12. O enunciado cita o breakpoint `@media (max-width:768px)` e os selos “Mais Pedido” / “Patrimônio Cultural”: o comportamento pedido existe (2 colunas, footer e formulário em 2 colunas em 768px) e a técnica de badge existe (`.card{position:relative}` + `.preco{position:absolute}`), mas os textos dos selos e o valor exato do breakpoint são diferentes — ver [§13](#13-conformidade-com-o-enunciado-da-atividade).
 
 ---
 
