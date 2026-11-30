@@ -91,14 +91,14 @@ curl http://127.0.0.1:3000/api/health
 ```text
 trabalho/
 ├── index.html                # Página única, estrutura semântica
-├── css/
-│   └── estilo.css            # Design tokens, layout, animações e responsividade
-├── js/
-│   └── main.js               # Menu, modais, animações de scroll e formulário
+├── asset/
+│   ├── css/
+│   │   └── estilo.css        # Design tokens, layout, animações e responsividade
+│   ├── js/
+│   │   └── main.js           # Menu, modais, animações de scroll e formulário
+│   └── img/                  # 12 imagens (logo, banner e 10 pratos)
 ├── data/
 │   └── participacoes.json    # Persistência das inscrições (array JSON)
-├── asset/
-│   └── img/                  # 12 imagens (logo, banner e 10 pratos)
 ├── pdf/
 │   └── Trabalho Final - Festival Gastronômico Piauiense.pdf   # Enunciado do trabalho
 ├── server.js                 # Servidor HTTP estático + API (sem dependências)
@@ -107,7 +107,8 @@ trabalho/
 ```
 
 > O enunciado pede `css/style.css` e `img/`; aqui os arquivos foram nomeados em
-> português (`css/estilo.css`, `asset/img/`), mantendo a mesma separação por responsabilidade.
+> português (`asset/css/estilo.css`, `asset/img/`), mantendo a mesma separação por responsabilidade e
+> centralizando os arquivos estáticos em `asset/`.
 
 ### Imagens (`asset/img/`)
 
@@ -123,8 +124,8 @@ trabalho/
 
 ```text
 ┌────────────┐  GET /  ┌──────────────┐  lê   ┌──────────────────┐
-│  Navegador │ ──────► │   server.js  │ ─────►│ index.html + css │
-│  (front)   │ ◄────── │  (Node puro) │       │ js + asset/img   │
+│  Navegador │ ──────► │   server.js  │ ─────►│  index.html +     │
+│  (front)   │ ◄────── │  (Node puro) │       │  asset/ (css,js,  │
 └─────┬──────┘  HTML   └──────┬───────┘       └──────────────────┘
       │                       │
       │ POST /api/            │ grava de forma atômica
@@ -135,7 +136,7 @@ trabalho/
                      └──────────────────────┘
 ```
 
-1. O navegador recebe `index.html` e carrega `css/estilo.css` + `js/main.js`.
+1. O navegador recebe `index.html` e carrega `asset/css/estilo.css` + `asset/js/main.js`.
 2. O JS adiciona sombra no header ao rolar, controla o menu mobile, anima a entrada das seções (`.revelar`), abre modais e intercepta o submit do formulário.
 3. No submit, o formulário é serializado para JSON e enviado via `fetch` para `POST /api/participacoes`.
 4. O servidor valida, serializa as gravações em fila e reescreve `data/participacoes.json` de forma atômica (arquivo temporário + `rename`).
@@ -190,7 +191,7 @@ O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="
 
 ## 6. Documentação do CSS
 
-`css/estilo.css` — organizado por responsabilidade, com blocos comentados (`/* HEADER */`, `/* MODAL */`, `/* RESPONSIVO */`…).
+`asset/css/estilo.css` — organizado por responsabilidade, com blocos comentados (`/* HEADER */`, `/* MODAL */`, `/* RESPONSIVO */`…).
 
 ### Design tokens (`:root`)
 
@@ -226,7 +227,7 @@ O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="
 
 - **Flexbox** em: `.nav` (`space-between`), `.grade` (**vitrine de pratos**: `display:flex`, `flex-wrap:wrap`, `gap:24px` e `flex:1 1 250px`), `.cab`, `.checks`, `.pills`, `.redes`, `.newsletter`, `.base`, `.faixa`, `.acoes`, `.tags`, `.ingredientes`.
 - **CSS Grid** em: `.sobre-grid`, `.receita-grid`, `.programacao-grid`, `.numeros`, `.rodape-grid`, `.modal-prato-fatos`, `.inscricao`.
-- **Hero com imagem de fundo**: `.hero` usa `background: linear-gradient(...) , url("../asset/img/hero-festival.png") center/cover` — o gradiente à esquerda garante contraste do texto sobre a foto. Em `≤640px` o gradiente vira vertical e a foto é ancorada em `62%` (foco na Ponte Estaiada).
+- **Hero com imagem de fundo**: `.hero` usa `background: linear-gradient(...) , url("../img/hero-festival.png") center/cover` — o gradiente à esquerda garante contraste do texto sobre a foto. Em `≤640px` o gradiente vira vertical e a foto é ancorada em `62%` (foco na Ponte Estaiada).
 - **Sem** `table` de layout e sem `float`.
 - Textura de fundo procedural via SVG inline em `body::before` (ruído `feTurbulence`).
 
@@ -259,7 +260,7 @@ Transições extras: `hover`/`focus` de botões e cards, `.menu` (drawer), modai
 
 ## 7. Documentação do JavaScript
 
-`js/main.js` — **sem dependências**, executado no fim do `<body>`.
+`asset/js/main.js` — **sem dependências**, executado no fim do `<body>`.
 
 ### Módulos
 
@@ -474,7 +475,7 @@ Bateria de verificações rodadas antes de escrever esta documentação:
 
 | Verificação | Resultado |
 |---|---|
-| `node --check server.js` e `node --check js/main.js` | ✅ sem erros de sintaxe |
+| `node --check server.js` e `node --check asset/js/main.js` | ✅ sem erros de sintaxe |
 | Referências `src`/`href` do HTML (15) | ✅ todas existem no disco |
 | `data-prato` (10) × chaves de `dadosPratos` (10) | ✅ 100% correspondência |
 | IDs exigidos pelo JS (16) | ✅ todos presentes no HTML |
@@ -550,7 +551,7 @@ Semântico, CSS3, Flexbox e Boas Práticas de Código"*.
 | Requisito | Status | Onde está |
 |---|---|---|
 | Tags semânticas `header` `nav` `main` `section` `article` `footer` | ✅ | `index.html` (+ `aside`) |
-| Variáveis no `:root` | ✅ | 17 tokens em `css/estilo.css` |
+| Variáveis no `:root` | ✅ | 17 tokens em `asset/css/estilo.css` |
 | Reset `box-sizing: border-box` | ✅ | `*{margin:0;padding:0;box-sizing:border-box}` |
 | Tipografia, paleta temática e estilização de formulários | ✅ | Google Fonts (Anton/Fraunces/Inter), tokens de cor, `.inscricao` |
 | **Flexbox no cabeçalho** (`display:flex` + `justify-content:space-between`) | ✅ | `.nav` |
@@ -563,7 +564,7 @@ Semântico, CSS3, Flexbox e Boas Práticas de Código"*.
 
 | Passo | Status | Observação |
 |---|---|---|
-| Estrutura de pastas (`index.html`, `css/`, `img/`) | ✅ | `css/estilo.css`, `asset/img/` (nomes em português) + `js/`, `data/` |
+| Estrutura de pastas (`index.html`, `asset/`, `data/`) | ✅ | `asset/css/estilo.css`, `asset/js/main.js`, `asset/img/` (nomes em português) + `data/` |
 | `<head>` com UTF-8, viewport e Google Fonts | ✅ | Anton, Fraunces e Inter |
 | `<header>` com logotipo e `<nav>` com âncoras | ✅ | `#sobre`, `#pratos`, `#receita`, `#rota`, `#programacao`, `#visite` |
 | Hero section com chamada e botões de ação | ✅ | `<h1>`, `.lead`, selo de destaque e 2 botões (`Quero participar` / `Conhecer o cardápio`) |
@@ -595,7 +596,7 @@ Semântico, CSS3, Flexbox e Boas Práticas de Código"*.
 - [x] Estados `:hover` e `:focus-visible`
 - [x] Animações CSS com `@keyframes`
 - [x] Interatividade com JavaScript (menu, modais, animações, envio do formulário)
-- [x] Organização dos arquivos por responsabilidade (`css/`, `js/`, `data/`, `asset/`)
+- [x] Organização dos arquivos por responsabilidade (`asset/css/`, `asset/js/`, `asset/img/`, `data/`)
 - [x] Persistência de dados (API + `data/participacoes.json`)
 - [x] Conteúdo com fontes consultadas nas fichas dos pratos
 

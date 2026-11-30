@@ -92,7 +92,7 @@ header.rolando{box-shadow:0 8px 30px rgba(36,17,9,.14)}
   padding:0 0 clamp(40px,5vw,72px);
   background:
     linear-gradient(100deg,rgba(255,246,230,.95) 0%,rgba(255,246,230,.90) 40%,rgba(255,246,230,.55) 62%,rgba(251,233,204,.14) 82%),
-    url("../asset/img/hero-festival.png") center/cover no-repeat;
+    url("../img/hero-festival.png") center/cover no-repeat;
   border-bottom:var(--borda);overflow:hidden;
 }
 .hero-conteudo{position:relative;z-index:1;padding-top:clamp(54px,7vw,96px)}
@@ -524,7 +524,7 @@ body.modal-aberta{overflow:hidden}
     padding:0 0 34px;
     background:
       linear-gradient(180deg,rgba(255,246,230,.95) 0%,rgba(255,246,230,.86) 52%,rgba(255,246,230,.30) 76%,rgba(251,233,204,.55) 100%),
-      url("../asset/img/hero-festival.png") 62% center/cover no-repeat;
+      url("../img/hero-festival.png") 62% center/cover no-repeat;
   }
   .hero-conteudo{padding-top:clamp(38px,10vw,58px)}
   .hero .acoes{
