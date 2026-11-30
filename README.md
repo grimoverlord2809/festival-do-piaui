@@ -1,6 +1,13 @@
 # 🌞 Festival Gastronômico Piauiense — Hotsite
 
-> **Participantes:** Valdeney, Ana Lee, Stenio e Matheus
+> **Participantes:** Ana Lee, Stenio, Mateus Silva e Valdeney Sousa
+
+### Desenvolvedores
+
+- **Ana Lee**
+- **Stenio**
+- **Mateus Silva**
+- **Valdeney Sousa**
 
 Hotsite institucional do **Festival Gastronômico Piauiense**, um trabalho da disciplina de *Desenvolvimento Front-end* (IFPI). O site divulga os pratos típicos, a receita da semana, a Rota dos Sabores, a programação cultural e recebe inscrições de participantes.
 
@@ -145,7 +152,7 @@ Arquivo único, `lang="pt-BR"`, com meta description e Open Graph.
 | Âncora | Seção | Conteúdo |
 |---|---|---|
 | `#topo` | `<header>` | Faixa de topo, logo, navegação, botão *Participar* e botão hambúrguer |
-| — | `.hero` | **Hero section**: selo de destaque, `<h1>`, texto de chamada, 2 botões de ação e banner (`hero-festival.png`) |
+| — | `.hero` | **Hero section**: selo de destaque, `<h1>`, texto de chamada, 2 botões de ação e o banner do festival como imagem de fundo (`.hero{background:linear-gradient(...) , url(hero-festival.png)}`) |
 | — | `.faixa` | Marquee com nomes de pratos (2 trilhos, `aria-hidden`) |
 | `#sobre` | `.sobre` | Cordel, texto institucional, checklist e faixa de números (01 / 4 / 12h / +60) |
 | `#pratos` | `.pratos` | Grade com **10 cards** de pratos (preço, foto, região, tags) |
@@ -219,6 +226,7 @@ O status é anunciado por `#inscricao-status` com `role="status"` + `aria-live="
 
 - **Flexbox** em: `.nav` (`space-between`), `.grade` (**vitrine de pratos**: `display:flex`, `flex-wrap:wrap`, `gap:24px` e `flex:1 1 250px`), `.cab`, `.checks`, `.pills`, `.redes`, `.newsletter`, `.base`, `.faixa`, `.acoes`, `.tags`, `.ingredientes`.
 - **CSS Grid** em: `.sobre-grid`, `.receita-grid`, `.programacao-grid`, `.numeros`, `.rodape-grid`, `.modal-prato-fatos`, `.inscricao`.
+- **Hero com imagem de fundo**: `.hero` usa `background: linear-gradient(...) , url("../asset/img/hero-festival.png") center/cover` — o gradiente à esquerda garante contraste do texto sobre a foto. Em `≤640px` o gradiente vira vertical e a foto é ancorada em `62%` (foco na Ponte Estaiada).
 - **Sem** `table` de layout e sem `float`.
 - Textura de fundo procedural via SVG inline em `body::before` (ruído `feTurbulence`).
 
@@ -448,7 +456,7 @@ curl -X POST http://127.0.0.1:3000/api/participacoes \
 - HTML5 semântico: `header`, `nav`, `main`, `section` (9), `article` (13), `aside`, `footer`.
 - **`<h1>` único** na hero section (título principal do site) e hierarquia `h2`/`h3` seguinte.
 - `lang="pt-BR"`, `<title>` e `meta description` descritivos.
-- `alt` descritivo em **todas** as 14 imagens.
+- `alt` descritivo em **todas** as 13 imagens (`<img>`); o banner do hero é imagem de fundo (CSS `background`) e fica atrás do texto, com gradiente de contraste — o texto do hero não depende dela.
 - `aria-label` (10), `aria-labelledby`/`aria-describedby` nos modais, `aria-live="polite"` no status do formulário.
 - `role="dialog"` + `aria-modal="true"` nos modais; foco é movido para o botão de fechar e devolvido ao fechar.
 - Navegação por teclado: `Esc` fecha os modais; foco visível em `hover`/`focus`.
