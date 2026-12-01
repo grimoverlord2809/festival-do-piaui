@@ -1,5 +1,7 @@
 # 🌞 Festival Gastronômico Piauiense — Hotsite
 
+> 🌐 **Acesse o projeto online:** <https://grimoverlord2809.github.io/festival-do-piaui/>
+
 > **Participantes:** Ana Lee, Stenio, Mateus Silva e Valdeney Sousa
 
 ### Desenvolvedores
